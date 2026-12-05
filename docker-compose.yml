@@ -1,9 +1,23 @@
-version: "3.7"
-
 services:
   lurker:
     build:
       context: "."
     restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      # Log timestamps use this timezone (defaults to UTC).
+      - TZ=${TZ:-UTC}
+      # Optional: configure via environment instead of config.js.
+      # If you set these, you can remove the volumes section below.
+      # - TWITCH_USERNAME=${TWITCH_USERNAME:-}
+      # - TWITCH_TOKEN=${TWITCH_TOKEN:-}
+      # - TWITCH_CHANNELS=${TWITCH_CHANNELS:-}
     volumes:
+      # config.js must exist before starting with the file-based config,
+      # otherwise Docker may create a directory in its place.
       - "./config.js:/usr/src/app/config.js:ro"

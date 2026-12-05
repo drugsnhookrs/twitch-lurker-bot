@@ -1,8 +1,13 @@
 # Dependency directories
 node_modules/
 
-# Private configuration
+# Private configuration (never commit your token)
 config.js
+.env
+
+# Logs / coverage
+*.log
+coverage/
 
 # Other
 .directory

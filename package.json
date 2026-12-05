@@ -1,12 +1,17 @@
 {
   "name": "twitch-lurker-bot",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "A simple Twitch.tv chat lurker bot",
   "author": "bartosjiri <hi@bartosjiri.com>",
   "license": "ISC",
   "main": "lurker.js",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "start": "node lurker.js"
+    "start": "node lurker.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "lint": "eslint ."
   },
   "keywords": [
     "twitch",
@@ -20,7 +25,10 @@
     "tmi"
   ],
   "dependencies": {
-    "dateformat": "^4.4.1",
-    "tmi.js": "1.5.0"
+    "tmi.js": "^1.8.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0"
   }
 }
